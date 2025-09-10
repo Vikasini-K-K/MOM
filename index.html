@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday Amma 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Handlee&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ffd6e0, #fff1f2);
+      color: #333;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    /* COVER PAGE */
+    .landing {
+      padding: 40px 20px;
+    }
+
+    .landing img {
+      width: 60%;
+      max-width: 500px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .landing h1 {
+      font-size: 3em;
+      color: #d6336c;
+      margin-top: 30px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .gift-container {
+      margin-top: 40px;
+      animation: bounce 2s infinite;
+    }
+
+    .gift-btn {
+      font-size: 60px;
+      cursor: pointer;
+    }
+
+    .gift-text {
+      font-size: 1.2em;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #d6336c;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* LETTER SECTION */
+    #letterSection {
+      display: none;
+      max-width: 700px;
+      margin: 60px auto;
+      padding: 30px;
+      background-color: #fffafc;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      font-family: 'Handlee', cursive;
+      font-size: 1.3em;
+      white-space: pre-wrap;
+      text-align: left;
+      position: relative;
+      animation: fadeIn 1s ease-in-out forwards;
+    }
+
+    .typewriter-text::after {
+      content: '|';
+      animation: blink 1s infinite;
+      color: #d6336c;
+    }
+
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+
+    #viewMemoriesBtn {
+      margin-top: 30px;
+      padding: 12px 20px;
+      font-size: 1em;
+      background-color: #d6336c;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* GALLERY SECTION */
+    #mainContent {
+      display: none;
+      animation: fadeIn 1s ease-in-out forwards;
+    }
+
+    .message {
+      font-size: 1.2em;
+      margin: 20px auto;
+      max-width: 700px;
+      line-height: 1.6;
+    }
+
+    .gallery {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+      padding: 20px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: #d6336c #ffd6e0;
+    }
+
+    .gallery img {
+      width: 250px;
+      height: auto;
+      border-radius: 10px;
+      flex: 0 0 auto;
+      scroll-snap-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin-top: 50px;
+      font-size: 0.9em;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER PAGE -->
+  <div class="landing">
+    <img src="img6.jpg" alt="Mom and Me" />
+    <h1>Happy Birthday Amma 💖</h1>
+
+    <div class="gift-container" onclick="showLetter()">
+      <div class="gift-btn">🎁</div>
+      <div class="gift-text">Click to open the surprise!</div>
+    </div>
+  </div>
+
+  <!-- LETTER SECTION -->
+  <div id="letterSection">
+    <div id="typewriter" class="typewriter-text"></div>
+    <button id="viewMemoriesBtn" onclick="showGallery()">📸 View Memories</button>
+  </div>
+
+  <!-- GALLERY SECTION -->
+  <div id="mainContent">
+    <p class="message">
+      Thank you for being part of every memory that shaped me. <br>
+      These are just a few of the beautiful moments we've shared 💖
+    </p>
+
+    <section class="gallery">
+      <img src="img1.jpg" alt="Mom and Me">
+      <img src="img2.jpg" alt="Happy Times">
+      <img src="img3.jpg" alt="Family Moment">
+      <img src="img4.jpg" alt="Smiles">
+      <img src="img5.jpg" alt="Mom5">
+      <img src="img7.jpg" alt="Mom6">
+      <img src="img8.jpg" alt="Mom6">
+      <img src="img9.jpg" alt="Mom6">
+      <img src="img10.jpg" alt="Mom6">
+      <img src="img11.jpg" alt="Mom6">
+      <img src="img12.jpg" alt="Mom6">
+    </section>
+
+    <footer>
+      Made with love 💕 by your favorite child
+    </footer>
+  </div>
+
+  <!-- BACKGROUND MUSIC -->
+  <audio id="bgMusic" src="music/bg-music.mp3" preload="auto" loop></audio>
+
+  <!-- CONFETTI + SCRIPT -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    const letterText = `Dear Amma,
+
+I’ve been thinking about how to put this into words —  
+how to say thank you for being everything, and more.
+
+You’re not just my mom.  
+You’ve been 
+a friend when I needed someone to listen,  
+a warrior when life threw challenges our way,  
+a wife, a daughter, a sister, a teacher — balancing every role with grace.
+
+You’ve faced so much, silently and bravely.  
+And even on the hardest days, you never let your smile fade.  
+You stayed strong for everyone. For us. For me.
+
+You’ve taught me that love is not loud, it’s patient.  
+That support isn’t just words, it’s being there — always.  
+That kindness and courage can live in one heart — yours.
+
+You are my greatest support, my safest place, my truest love.  
+And I hope I can grow to be even half the person you are.
+
+Happy Birthday, Amma.  
+Thank you for being the kindest soul and the bravest heart I know.
+
+With all my love,  
+— Your Thangam`;
+
+    function showLetter() {
+      // Hide cover, show letter
+      document.querySelector('.landing').style.display = 'none';
+      document.getElementById('letterSection').style.display = 'block';
+
+      // Confetti
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+
+      // Typewriter effect
+      let i = 0;
+      const speed = 80;
+      function typeWriter() {
+        if (i < letterText.length) {
+          document.getElementById("typewriter").textContent += letterText.charAt(i);
+          i++;
+          setTimeout(typeWriter, speed);
+        } else {
+          document.getElementById("viewMemoriesBtn").style.display = "inline-block";
+        }
+      }
+      typeWriter();
+    }
+
+    function showGallery() {
+      document.getElementById('letterSection').style.display = 'none';
+      document.getElementById('mainContent').style.display = 'block';
+
+      // Start music when gallery opens
+      const music = document.getElementById("bgMusic");
+      music.volume = 0.4;
+      music.play().catch(() => {
+        console.log("Autoplay blocked until user interacts.");
+      });
+    }
+  </script>
+
+</body>
+</html>
